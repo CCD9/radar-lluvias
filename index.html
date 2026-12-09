@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Monitor de lluvias y ríos · Perú</title>
+  <title>Monitor de lluvias y ríos · Corredor Tumbes–Ica</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
@@ -162,6 +162,11 @@
       color: #57606a;
       border-top: 1px solid #d9d6ce;
       padding-top: 16px;
+      line-height: 1.5;
+    }
+    footer .disclaimer {
+      margin-top: 6px;
+      color: #374151;
     }
 
     @media (max-width: 440px) {
@@ -173,10 +178,10 @@
 <body>
   <div class="wrap">
     <header>
-      <div class="eyebrow">Costa y sierra del Perú · Actualización cada 2 horas</div>
+      <div class="eyebrow">Corredor costero y andino (de Tumbes a Ica) · Actualización cada 2 horas</div>
       <h1>Monitor de lluvias y ríos</h1>
       <p class="intro">
-        Dos mapas interactivos para vigilar las lluvias y los ríos distrito por distrito, incorporando sectores internos en los distritos más extensos. La plataforma se actualiza cada <strong>2 horas</strong>, prioriza mediciones reales y ofrece su mayor precisión de pronóstico en las próximas <strong>3 horas</strong>.
+        Dos mapas interactivos para vigilar las lluvias y los ríos distrito por distrito en el corredor costero y andino de Tumbes a Ica, con sectores internos en los distritos más extensos. La plataforma se actualiza cada <strong>2 horas</strong>, prioriza mediciones reales y concentra su mayor precisión de pronóstico en las próximas <strong>3 horas</strong>.
       </p>
     </header>
 
@@ -198,10 +203,10 @@
         <section class="card hist">
           <div>
             <div class="meta">Verificación · Desde el 21 de noviembre</div>
-            <h2>2. Historial acumulado desde el 21 de noviembre</h2>
-            <p>Para comprobar lo ocurrido: revisa cuánta lluvia cayó realmente cada día y a qué hora se registró el pico más fuerte desde el 21 de noviembre.</p>
+            <h2>2. Historial de lluvias caídas (desde el 21 de noviembre)</h2>
+            <p>Para comprobar lo ocurrido: revisa cuánta lluvia (en mm) cayó realmente cada día, a qué hora se registró el pico más fuerte y cómo evolucionaron los ríos y la temperatura del mar.</p>
             <ul>
-              <li><strong>Total diario o detalle horario:</strong> consulta acumulados por fecha o reproduce el avance hora por hora de tormentas pasadas.</li>
+              <li><strong>Total diario y detalle horario:</strong> consulta los acumulados diarios (mm), reproduce tormentas pasadas hora por hora y revisa el historial diario de caudales y temperatura superficial del mar.</li>
               <li><strong>Top 15 diario:</strong> ubica al instante los 15 distritos más afectados de cada fecha y revisa su evolución horaria.</li>
             </ul>
           </div>
@@ -212,14 +217,15 @@
       <section class="panel">
         <h2>Origen y confiabilidad de los datos</h2>
         <ol>
-          <li><strong>Estaciones en tierra (SENAMHI):</strong> cuando un distrito cuenta con una estación oficial activa, se toma la medición real del pluviómetro y se auditan posibles fallas de sensor.</li>
+          <li><strong>Estaciones en tierra (SENAMHI):</strong> cuando un distrito cuenta con una estación oficial activa, se emplea la medición real del pluviómetro y se auditan posibles fallas de sensor.</li>
           <li><strong>Satélite de la NASA (GPM IMERG):</strong> cubre los distritos sin estación cercana mediante una malla de 0.1° × 0.1° (~11 km × 11 km por celda) y permite ubicar los núcleos donde cayó más lluvia.</li>
-          <li><strong>Modelos calibrados y satélite GOES:</strong> se emplean para proyectar las próximas 48 horas —con máxima confiabilidad en las primeras <strong>3 horas</strong>— y cubrir las horas recientes mientras se publican los reportes oficiales.</li>
+          <li><strong>Modelos calibrados y satélite GOES:</strong> proyectan las próximas 48 horas —con máxima confiabilidad en las primeras <strong>3 horas</strong>— y cubren las horas recientes mientras se publican los reportes oficiales.</li>
+          <li><strong>Caudales de ríos (Open-Meteo Flood / GloFAS):</strong> los caudales diarios en m³/s provienen de modelamiento hidrológico global alimentado por la lluvia en cuenca, por lo que funcionan como referencia y no como aforos directos en estación.</li>
         </ol>
 
         <div class="subzone-box">
           <strong>¿Qué son las 4 subzonas (Z1 a Z4) en los distritos extensos?</strong><br />
-          Debido a la gran dimensión de algunos distritos —donde suele haber solo una estación del SENAMHI o ninguna—, un único promedio distrital puede ocultar tormentas fuertes localizadas. Por eso, en esos distritos las celdas satelitales de <strong>NASA GPM IMERG</strong> (resolución de ~11 km) se agrupan geográficamente en <strong>4 sectores internos (Z1, Z2, Z3 y Z4)</strong> mediante agrupamiento espacial (<em>K-Means</em>). Cada punto representa el centro de su sector, con una separación que se adapta al tamaño y la forma del distrito, permitiendo identificar en qué zona exacta se concentra la lluvia.
+          En distritos de gran extensión —donde suele existir solo una estación del SENAMHI o ninguna—, un promedio único puede ocultar tormentas intensas localizadas. Para evitarlo, las celdas satelitales de <strong>NASA GPM IMERG</strong> (~11 km por celda) dentro del distrito se agrupan geográficamente en <strong>4 sectores internos (Z1, Z2, Z3 y Z4)</strong> mediante agrupamiento espacial (<em>K-Means</em>). Cada punto marca el centro de su sector, con una separación que se adapta al tamaño y la forma del distrito, mostrando en qué zona específica se concentra la lluvia.
         </div>
 
         <div class="summary-note">
@@ -230,16 +236,16 @@
       <section class="panel limits">
         <h2>Limitaciones y consideraciones de uso</h2>
         <ul>
-          <li><strong>Discrepancia entre SENAMHI y NASA GPM IMERG:</strong> en ciertos eventos existen diferencias importantes entre el pluviómetro en tierra (medición puntual) y el satélite (promedio de una celda de ~11 km), especialmente en tormentas muy localizadas o lloviznas costeras finas. Por transparencia, el sistema incorpora ambas fuentes para poder contrastarlas.</li>
-          <li><strong>Confiabilidad según el horizonte de tiempo:</strong> las predicciones tienen su mayor precisión dentro de las primeras <strong>3 horas</strong> gracias al cruce en vivo con el satélite GOES. A partir de ese plazo (hasta 48 h), los valores son referenciales y pueden variar ante cambios rápidos en la atmósfera.</li>
-          <li><strong>Desfase en reportes oficiales:</strong> tanto las estaciones automáticas como los productos satelitales tienen un tiempo de procesamiento; las últimas horas se completan temporalmente con estimaciones calibradas hasta que ingresa el dato consolidado.</li>
-          <li><strong>Uso informativo:</strong> los indicadores de caudal y activación de quebradas son de vigilancia temprana y no reemplazan los avisos meteorológicos ni hidrológicos oficiales de SENAMHI o COEN.</li>
+          <li><strong>Discrepancia entre SENAMHI y NASA GPM IMERG:</strong> en ciertos eventos surgen diferencias marcadas entre el pluviómetro en tierra (medición puntual) y el satélite (promedio de ~11 km), sobre todo en tormentas muy localizadas o lloviznas costeras finas. Por transparencia, el sistema conserva ambas fuentes para contrastarlas.</li>
+          <li><strong>Confiabilidad según el horizonte de tiempo:</strong> las predicciones alcanzan su mayor precisión dentro de las primeras <strong>3 horas</strong> gracias al cruce en vivo con el satélite GOES. Más allá de ese plazo (hasta 48 h), los valores son referenciales y pueden variar ante cambios rápidos en la atmósfera.</li>
+          <li><strong>Desfase en reportes oficiales:</strong> tanto las estaciones automáticas como los productos satelitales tienen un tiempo de procesamiento; las horas más recientes se completan temporalmente con estimaciones calibradas hasta que ingresa el dato consolidado.</li>
         </ul>
       </section>
     </main>
 
     <footer>
-      Plataforma actualizada cada 2 horas · Selecciona cualquiera de los dos visores superiores para abrir el mapa interactivo a pantalla completa.
+      <div>Plataforma actualizada cada 2 horas · Selecciona cualquiera de los dos visores superiores para abrir el mapa interactivo a pantalla completa.</div>
+      <div class="disclaimer">Herramienta independiente de monitoreo y referencia. Ante emergencias, siga siempre las alertas oficiales de SENAMHI e INDECI.</div>
     </footer>
   </div>
 </body>
