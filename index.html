@@ -15,122 +15,254 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding: 32px 18px;
+      padding: 36px 18px;
     }
     .container {
       width: 100%;
-      max-width: 780px;
+      max-width: 960px;
+    }
+    .header {
+      margin-bottom: 24px;
     }
     .badge {
       display: inline-block;
       font-size: 11px;
       font-weight: 700;
-      letter-spacing: 0.4px;
+      letter-spacing: 0.5px;
       color: #38bdf8;
       background: rgba(56, 189, 248, 0.12);
       border: 1px solid rgba(56, 189, 248, 0.35);
-      padding: 4px 10px;
+      padding: 4px 11px;
       border-radius: 999px;
       margin-bottom: 12px;
     }
     h1 {
       font-size: 28px;
       font-weight: 700;
+      color: #ffffff;
       margin-bottom: 8px;
     }
     .subtitle {
-      font-size: 14px;
-      color: #94a3b8;
+      font-size: 14.5px;
+      color: #cbd5e1;
       line-height: 1.5;
-      margin-bottom: 24px;
     }
+    .summary-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+    .strip-item {
+      background: rgba(15, 23, 42, 0.72);
+      border: 1px solid rgba(148, 163, 184, 0.2);
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-size: 12.5px;
+      color: #cbd5e1;
+      line-height: 1.4;
+    }
+    .strip-item strong {
+      display: block;
+      font-size: 13px;
+      margin-bottom: 2px;
+    }
+    .strip-live strong { color: #38bdf8; }
+    .strip-hist strong { color: #fbbf24; }
+
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-      gap: 16px;
+      grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+      gap: 18px;
     }
     .card {
-      background: rgba(15, 23, 42, 0.92);
-      border: 1px solid rgba(148, 163, 184, 0.22);
-      border-radius: 14px;
-      padding: 20px;
+      background: rgba(15, 23, 42, 0.94);
+      border: 1px solid rgba(148, 163, 184, 0.24);
+      border-radius: 15px;
+      padding: 22px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 16px;
-      transition: transform 0.15s ease, border-color 0.15s ease;
+      gap: 18px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4);
+      transition: transform 0.16s ease, border-color 0.16s ease;
     }
     .card:hover {
       transform: translateY(-2px);
       border-color: #38bdf8;
     }
+    .card-hist:hover {
+      border-color: #fbbf24;
+    }
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
     .card-tag {
       font-size: 11px;
       font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+    .tag-live {
       color: #4ade80;
-      margin-bottom: 6px;
+      background: rgba(34, 197, 94, 0.14);
+      border: 1px solid rgba(34, 197, 94, 0.35);
+    }
+    .tag-hist {
+      color: #fbbf24;
+      background: rgba(245, 158, 11, 0.14);
+      border: 1px solid rgba(245, 158, 11, 0.35);
+    }
+    .card-freq {
+      font-size: 11px;
+      color: #94a3b8;
+      font-weight: 600;
     }
     .card-title {
-      font-size: 18px;
+      font-size: 19px;
       font-weight: 700;
       color: #ffffff;
       margin-bottom: 8px;
     }
-    .card-desc {
-      font-size: 13px;
+    .card-lead {
+      font-size: 13.5px;
+      color: #e2e8f0;
+      line-height: 1.48;
+      margin-bottom: 14px;
+    }
+    .feature-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      border-top: 1px solid rgba(148, 163, 184, 0.16);
+      padding-top: 14px;
+    }
+    .feature-list li {
+      font-size: 12.8px;
       color: #cbd5e1;
       line-height: 1.45;
+      padding-left: 14px;
+      position: relative;
+    }
+    .feature-list li::before {
+      content: "•";
+      position: absolute;
+      left: 0;
+      color: #38bdf8;
+      font-weight: 700;
+    }
+    .card-hist .feature-list li::before {
+      color: #fbbf24;
+    }
+    .feature-list strong {
+      color: #f8fafc;
     }
     .btn {
-      display: inline-block;
+      display: block;
       text-align: center;
       text-decoration: none;
+      font-weight: 700;
+      font-size: 14px;
+      padding: 12px 16px;
+      border-radius: 10px;
+      transition: background 0.15s ease;
+    }
+    .btn-live {
       background: #0284c7;
       color: #ffffff;
-      font-weight: 700;
-      font-size: 13.5px;
-      padding: 11px 16px;
-      border-radius: 9px;
       border: 1px solid #38bdf8;
     }
-    .btn:hover {
+    .btn-live:hover {
       background: #0369a1;
     }
+    .btn-hist {
+      background: rgba(245, 158, 11, 0.18);
+      color: #fde68a;
+      border: 1px solid #f59e0b;
+    }
+    .btn-hist:hover {
+      background: rgba(245, 158, 11, 0.3);
+    }
     .footer {
-      margin-top: 22px;
+      margin-top: 24px;
       font-size: 12px;
       color: #64748b;
       text-align: center;
+      line-height: 1.5;
+    }
+    @media (max-width: 440px) {
+      .grid { grid-template-columns: 1fr; }
+      h1 { font-size: 23px; }
     }
   </style>
 </head>
 <body>
   <div class="container">
-    <span class="badge">VISUALIZACIÓN INTERACTIVA</span>
-    <h1>Mapas y Monitoreo</h1>
-    <p class="subtitle">Selecciona el visor interactivo que deseas abrir. Cada mapa carga en su propia vista completa.</p>
+    <div class="header">
+      <span class="badge">MONITOR HIDROMETEOROLÓGICO INTERACTIVO</span>
+      <h1>Seguimiento de Lluvias, Satélite y Ríos</h1>
+      <p class="subtitle">Elige el visor según lo que necesites consultar: prevención para las próximas 48 horas o verificación de lo que ya llovió en los últimos 10 días.</p>
+    </div>
 
-    <div class="grid">
-      <div class="card">
-        <div>
-          <div class="card-tag">SATÉLITE + LLUVIA 48H + RÍOS</div>
-          <div class="card-title">Radar Satelital e Hidrológico</div>
-          <p class="card-desc">Capas GOES B13/B9, pronóstico horario por distrito y sub-zonas, estaciones SENAMHI y caudal de ríos.</p>
-        </div>
-        <a class="btn" href="./radar_satelital_horario_48h.html">Abrir Radar 48h</a>
+    <div class="summary-strip">
+      <div class="strip-item strip-live">
+        <strong>Para prevenir y planificar</strong>
+        Revisa qué va a llover hoy y mañana, hacia dónde avanzan las nubes y si viene alguna crecida en los ríos.
       </div>
-
-      <div class="card">
-        <div>
-          <div class="card-tag">VISOR COMPLEMENTARIO</div>
-          <div class="card-title">Mapa 2</div>
-          <p class="card-desc">Edita esta descripción con el resumen del segundo mapa antes de subirlo.</p>
-        </div>
-        <a class="btn" href="./segundo_mapa.html">Abrir Mapa 2</a>
+      <div class="strip-item strip-hist">
+        <strong>Para verificar lo ocurrido</strong>
+        Comprueba cuánta lluvia cayó realmente por distrito en los últimos 10 días y dónde estuvieron los núcleos más fuertes.
       </div>
     </div>
 
-    <div class="footer">Publicado con GitHub Pages · Uso informativo</div>
+    <div class="grid">
+      <!-- TARJETA 1: RADAR EN TIEMPO REAL Y PRONÓSTICO 48H -->
+      <article class="card">
+        <div>
+          <div class="card-top">
+            <span class="card-tag tag-live">● EN VIVO + PRONÓSTICO 48H</span>
+            <span class="card-freq">Actualización cada 2 horas</span>
+          </div>
+          <h2 class="card-title">1. Radar en Tiempo Real y Pronóstico</h2>
+          <p class="card-lead">Muestra qué está pasando ahora mismo y cómo evolucionarán las lluvias en los próximos 2 días.</p>
+          <ul class="feature-list">
+            <li><strong>Lluvia hora por hora:</strong> Colorea cada distrito según su intensidad (celeste débil, azul moderada, morado/rojo fuerte y naranja torrencial). Usa <em>Play</em> o la barra inferior para adelantar el reloj.</li>
+            <li><strong>Nubes en movimiento (Satélite):</strong> Muestra las nubes reales de hoy desde el espacio y proyecta su desplazamiento con flechas de dirección y velocidad.</li>
+            <li><strong>Estado de ríos y temperatura del mar:</strong> Etiquetas de caudal actual frente al promedio semanal (alertas de crecida) y boyas marinas que detectan agua más cálida de lo normal.</li>
+            <li><strong>Resumen por distrito:</strong> Al hacer clic en un distrito indica en lenguaje simple si lloverá fuerte hoy o mañana y la hora pico, con opción de <em>Detalle técnico</em>.</li>
+          </ul>
+        </div>
+        <a class="btn btn-live" href="./radar_satelital_horario_48h.html">Abrir Radar en Tiempo Real (48h)</a>
+      </article>
+
+      <!-- TARJETA 2: HISTORIAL DE LOS ÚLTIMOS 10 DÍAS -->
+      <article class="card card-hist">
+        <div>
+          <div class="card-top">
+            <span class="card-tag tag-hist">↺ REPLAY HISTÓRICO · 10 DÍAS</span>
+            <span class="card-freq">Observación verificada</span>
+          </div>
+          <h2 class="card-title">2. Historial de los Últimos 10 Días</h2>
+          <p class="card-lead">Permite mirar hacia atrás y comprobar cuánta lluvia cayó realmente en cada distrito durante los últimos 10 días.</p>
+          <ul class="feature-list">
+            <li><strong>Total por día o hora por hora:</strong> Selecciona una fecha en el menú superior para ver los acumulados diarios o reproduce hora por hora el avance de una tormenta pasada.</li>
+            <li><strong>Estaciones y satélite NASA:</strong> Combina pluviómetros en tierra (SENAMHI) con estimaciones satelitales para cubrir todo el territorio, marcando con puntos dorados los núcleos más intensos.</li>
+            <li><strong>Ranking diario (Top 15 día):</strong> Identifica al instante los 15 distritos más afectados de la fecha elegida y abre su evolución hora por hora con un clic.</li>
+          </ul>
+        </div>
+        <a class="btn btn-hist" href="./replay_historico_local_distritos.html">Abrir Historial (Últimos 10 Días)</a>
+      </article>
+    </div>
+
+    <div class="footer">
+      Haz clic en cualquiera de las tarjetas para abrir el mapa interactivo a pantalla completa.
+    </div>
   </div>
 </body>
 </html>
